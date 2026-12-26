@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "opaqueDrawBuffers": [
+    0,
+    1
+  ],
+  "translucentDrawBuffers": [
+    0,
+    1
+  ],
+  "excludeLodsFromVanillaDepth": false,
+  "uniforms": [
+    "vxViewProjInv",
+    "viewWidth",
+    "viewHeight",
+    "fogColor"
+  ],
+  "blending": {
+    "0": "SRC_ALPHA ONE_MINUS_SRC_ALPHA ONE ONE_MINUS_SRC_ALPHA",
+    "1": "off"
+  },
+  "samplers": {}
+}

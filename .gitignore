@@ -1,0 +1,11 @@
+/dist/
+__pycache__/
+*.pyc
+*.log
+*.jar
+*.zip
+!Glowing-source/Glowing-OF.zip
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

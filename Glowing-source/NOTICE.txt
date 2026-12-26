@@ -1,0 +1,1 @@
+Glowing-OF v0.5.0 by 7777777_4547, GPL-3.0. Original pack included unchanged. Converted to a Java 26.3 emissive lookup table using build.py. Run python build.py <26.3-client.jar> with Pillow installed.
