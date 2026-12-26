@@ -86,8 +86,6 @@ Walk from a forest to the coast and watch the daytime sky shift above the water.
 
 Y0kubari · GPL-3.0-only · [Issues / Сообщить об ошибке](https://github.com/Y0kubari/freshly-visuals/issues)
 
-The emissive lookup table is based on [Glowing-OF v0.5.0](https://modrinth.com/resourcepack/glowing/version/vgkAqxZJ) by 7777777_4547 under GPL-3.0-only. The ZIP includes the original pack, license and conversion script.
-
 AI assisted with parts of the code and page text. ИИ использовался при подготовке части кода и текста страницы.
 
 ## Downloads and source
@@ -96,7 +94,7 @@ Choose the **Freshly-Visuals-26.3-1.0.0-beta.1.zip** release asset. GitHub’s a
 
 В разделе Releases скачайте файл с названием Freshly-Visuals. В автоматически созданных архивах Source code папка `shaders/` вложена ещё на один уровень.
 
-Run `python tools/package.py` from the repository root with Python 3.10+ to validate the pack and build the ZIP and SHA-256 file in `dist/`. The lookup table is included. To regenerate it, install Pillow < 14 and run `python Glowing-source/build.py "path/to/26.3-client.jar"` with your own client.
+Run `python tools/package.py` from the repository root with Python 3.10+ to validate the pack and build the ZIP and SHA-256 file in `dist/`. The lookup table is included. See [build notes](NOTICE.md) for regeneration details.
 
 For bug reports, include the GPU, driver, Iris and shader versions, active resource packs and steps to reproduce. Remove personal data from logs.
 
