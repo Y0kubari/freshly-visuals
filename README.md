@@ -1,8 +1,8 @@
 # Freshly Visuals
 
-**[Download shader ZIP / Скачать шейдер](https://github.com/Y0kubari/freshly-visuals/releases/download/v1.0.0-beta.1/Freshly-Visuals-26.3-1.0.0-beta.1.zip)** · [Release notes](https://github.com/Y0kubari/freshly-visuals/releases/tag/v1.0.0-beta.1) · [English](#english) · [Русский](#русский)
+**[Download Beta 1 / Скачать бету 1](https://github.com/Y0kubari/freshly-visuals/releases/download/v1.0.0-beta.1/Freshly-Visuals-26.3-1.0.0-beta.1.zip)** · [All releases / Все версии](https://github.com/Y0kubari/freshly-visuals/releases) · [English](#english) · [Русский](#русский)
 
-**Minecraft Java Edition 26.3 · Iris · 1.0.0-beta.1**
+**Minecraft Java Edition 26.3 · Iris**
 
 Install [Iris](https://modrinth.com/mod/iris), open **Video Settings → Shader Packs** and drop the ZIP into the pack folder. Select **Freshly Visuals** and apply. Keep the ZIP intact.
 
@@ -12,7 +12,13 @@ Install [Iris](https://modrinth.com/mod/iris), open **Video Settings → Shader 
 
 ## English
 
-Walk from a forest to the coast and watch the daytime sky shift above the water. At dusk, hold a torch in either hand, then drop it to light the path behind you. Freshly Visuals keeps the block shapes of Minecraft visible in the lighting, right down to the optional pixel grid along each shadow.
+Freshly Visuals adds pixel shadows, biome skies and water reflections to Minecraft. A torch lights the cave from your off hand while you mine. Drop it on the ground and the light stays with it.
+
+### Axiom Replace mode · Beta 2
+
+If streaks appear across glass or clouds when you aim at a block in Replace mode, open **Shader Pack Settings → Axiom compatibility** and turn it on. The fix is built into Freshly Visuals 1.0.0-beta.2. You can use it without a separate compatibility mod.
+
+The setting is off by default because it changes how translucent surfaces overlap. In our tests with Axiom 6.1.5 and Iris 1.11.7, the streaks disappeared, but the translucent preview of the replacement block could still be invisible.
 
 ### Light and shadows
 
@@ -38,17 +44,22 @@ Walk from a forest to the coast and watch the daytime sky shift above the water.
 - **More Cloud Layers.** Cloud height moves all layers together. Cloud opacity changes their transparency. Configure the number and spacing of individual layers in the mod.
 - **Voxy.** Experimental distant terrain in the Overworld and Nether, with distant water in the Overworld. The End has no dedicated Voxy integration.
 - **Litematica + MaLiLib.** **Schematic brightness** adjusts full-bright preview blocks. It does not change outlines. The local test setup uses a separate **Schematic Shader Fix 1.2.1** build for schematic geometry and overlay lines with Iris. The slider alone cannot restore missing geometry.
-- **Axiom.** Translucent Replace previews in the test setup use the separate **VV Axiom Preview 1.0.0** add-on for Axiom 6.1.5 and Iris 1.11.7. Neither preview add-on is bundled with the shader.
 
 ### Installation
 
 1. Install [Iris](https://modrinth.com/mod/iris) and its dependencies for Minecraft Java 26.3. Your graphics driver must support compute shaders and shader storage buffer objects (SSBOs).
-2. Open **Video Settings → Shader Packs → Open Shader Pack Folder**. Copy **Freshly-Visuals-26.3-1.0.0-beta.1.zip** into that folder without extracting it.
+2. Open **Video Settings → Shader Packs → Open Shader Pack Folder**. Copy `Freshly-Visuals-26.3-*.zip` into that folder without extracting it.
 3. Select the pack and apply. The settings menu supports English and Russian. No extra resource pack is required.
 
 ## Русский
 
-Пройдите из леса к морю и посмотрите, как меняется оттенок дневного неба. В сумерках возьмите в руку факел и бросьте его на тропинку. Свет останется там, где лежит факел. А если включить пиксельные тени, их края будут совпадать с сеткой на гранях блоков.
+Freshly Visuals добавляет в Minecraft пиксельные тени, отражения на воде и разные оттенки неба для биомов. В шахте можно держать кирку в одной руке, а факел в другой. Если бросить факел на землю, он продолжит освещать пещеру.
+
+### Режим замены в Axiom · Бета 2
+
+Если при наведении на блок в режиме замены по стеклу или облакам тянутся полосы, откройте настройки шейдера и включите **«Совместимость с Axiom»**. Переключатель находится на главном экране настроек рядом с «Яркостью схемы». Начиная с 1.0.0-beta.2 исправление встроено в шейдер. Дополнительный мод для этого не нужен.
+
+По умолчанию опция выключена, потому что она меняет порядок отрисовки прозрачных поверхностей. В наших тестах с Axiom 6.1.5 и Iris 1.11.7 полосы исчезли, но полупрозрачная модель блока при замене могла оставаться невидимой.
 
 ### Свет и тени
 
@@ -74,12 +85,11 @@ Walk from a forest to the coast and watch the daytime sky shift above the water.
 - **More Cloud Layers.** «Высота облаков» перемещает все слои вместе, «Плотность облаков» меняет их прозрачность. Число слоёв и расстояния между ними задаются в самом моде.
 - **Voxy.** Экспериментальная поддержка дальнего рельефа в обычном мире и Незере. В обычном мире предусмотрена и дальняя вода. В Энде отдельной интеграции с Voxy нет.
 - **Litematica и MaLiLib.** «Яркость схемы» влияет на блоки предпросмотра с полной освещённостью. Яркость контуров при этом не меняется. Для отображения геометрии и линий поверх схем с Iris в тестовом профиле установлена отдельная сборка **Schematic Shader Fix 1.2.1**. Если блоки схемы пропали, одна регулировка яркости их не вернёт.
-- **Axiom.** Для полупрозрачного предпросмотра в режиме замены в тестовом профиле используется дополнение **VV Axiom Preview 1.0.0** для Axiom 6.1.5 и Iris 1.11.7. Оба дополнения для схем и предпросмотра устанавливаются отдельно.
 
 ### Установка
 
 1. Установите [Iris](https://modrinth.com/mod/iris) и его зависимости для Minecraft Java 26.3. Видеодрайвер должен поддерживать вычислительные шейдеры и SSBO.
-2. В настройках графики откройте меню шейдеров и папку пакетов. Скопируйте в неё **Freshly-Visuals-26.3-1.0.0-beta.1.zip** без распаковки.
+2. В настройках графики откройте меню шейдеров и папку пакетов. Скопируйте в неё `Freshly-Visuals-26.3-*.zip` без распаковки.
 3. Выберите пакет и примените изменения. Настройки доступны на русском и английском языках. Дополнительный ресурспак не требуется.
 
 ## Credits / Авторы
@@ -90,7 +100,7 @@ AI assisted with parts of the code and page text. ИИ использовалс�
 
 ## Downloads and source
 
-Choose the **Freshly-Visuals-26.3-1.0.0-beta.1.zip** release asset. GitHub’s automatic source archives have an extra folder around `shaders/`.
+Choose the `Freshly-Visuals-26.3-*.zip` release asset. GitHub’s automatic source archives have an extra folder around `shaders/`.
 
 В разделе Releases скачайте файл с названием Freshly-Visuals. В автоматически созданных архивах Source code папка `shaders/` вложена ещё на один уровень.
 
