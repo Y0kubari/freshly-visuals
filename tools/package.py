@@ -6,7 +6,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "1.0.0-beta.1"
+VERSION = "1.0.0-beta.2"
 out = ROOT / "dist" / f"Freshly-Visuals-26.3-{VERSION}.zip"
 files = {
     "LICENSE", "NOTICE.md", "Glowing-source/LICENSE", "Glowing-source/NOTICE.txt",

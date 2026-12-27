@@ -1,8 +1,8 @@
 # Freshly Visuals
 
-**[Download Beta 1 / Скачать бету 1](https://github.com/Y0kubari/freshly-visuals/releases/download/v1.0.0-beta.1/Freshly-Visuals-26.3-1.0.0-beta.1.zip)** · [All releases / Все версии](https://github.com/Y0kubari/freshly-visuals/releases) · [English](#english) · [Русский](#русский)
+**[Download Beta 2 / Скачать бету 2](https://github.com/Y0kubari/freshly-visuals/releases/download/v1.0.0-beta.2/Freshly-Visuals-26.3-1.0.0-beta.2.zip)** · [All releases / Все версии](https://github.com/Y0kubari/freshly-visuals/releases) · [English](#english) · [Русский](#русский)
 
-**Minecraft Java Edition 26.3 · Iris**
+**Minecraft Java Edition 26.3 · Iris · 1.0.0-beta.2**
 
 Install [Iris](https://modrinth.com/mod/iris), open **Video Settings → Shader Packs** and drop the ZIP into the pack folder. Select **Freshly Visuals** and apply. Keep the ZIP intact.
 
@@ -14,11 +14,11 @@ Install [Iris](https://modrinth.com/mod/iris), open **Video Settings → Shader 
 
 Freshly Visuals adds pixel shadows, biome skies and water reflections to Minecraft. A torch lights the cave from your off hand while you mine. Drop it on the ground and the light stays with it.
 
-### Axiom Replace mode · Beta 2
+### Axiom Replace mode
 
-If streaks appear across glass or clouds when you aim at a block in Replace mode, open **Shader Pack Settings → Axiom compatibility** and turn it on. The fix is built into Freshly Visuals 1.0.0-beta.2. You can use it without a separate compatibility mod.
+Freshly Visuals has built-in support for Axiom’s Replace mode. Enable **Axiom compatibility** on the main Shader Pack Settings screen to prevent streaks across glass and clouds when aiming at a block.
 
-The setting is off by default because it changes how translucent surfaces overlap. In our tests with Axiom 6.1.5 and Iris 1.11.7, the streaks disappeared, but the translucent preview of the replacement block could still be invisible.
+The option is off by default because it changes how translucent surfaces overlap. With Axiom 6.1.5 and Iris 1.11.7, the replacement block preview may still be invisible.
 
 ### Light and shadows
 
@@ -48,18 +48,18 @@ The setting is off by default because it changes how translucent surfaces overla
 ### Installation
 
 1. Install [Iris](https://modrinth.com/mod/iris) and its dependencies for Minecraft Java 26.3. Your graphics driver must support compute shaders and shader storage buffer objects (SSBOs).
-2. Open **Video Settings → Shader Packs → Open Shader Pack Folder**. Copy `Freshly-Visuals-26.3-*.zip` into that folder without extracting it.
+2. Open **Video Settings → Shader Packs → Open Shader Pack Folder**. Copy `Freshly-Visuals-26.3-1.0.0-beta.2.zip` into that folder without extracting it.
 3. Select the pack and apply. The settings menu supports English and Russian. No extra resource pack is required.
 
 ## Русский
 
 Freshly Visuals добавляет в Minecraft пиксельные тени, отражения на воде и разные оттенки неба для биомов. В шахте можно держать кирку в одной руке, а факел в другой. Если бросить факел на землю, он продолжит освещать пещеру.
 
-### Режим замены в Axiom · Бета 2
+### Режим замены в Axiom
 
-Если при наведении на блок в режиме замены по стеклу или облакам тянутся полосы, откройте настройки шейдера и включите **«Совместимость с Axiom»**. Переключатель находится на главном экране настроек рядом с «Яркостью схемы». Начиная с 1.0.0-beta.2 исправление встроено в шейдер. Дополнительный мод для этого не нужен.
+В Freshly Visuals встроена поддержка режима замены блоков в Axiom. Чтобы убрать полосы на стекле и облаках при наведении на блок, включите **«Совместимость с Axiom»** на главном экране настроек шейдера рядом с «Яркостью схемы».
 
-По умолчанию опция выключена, потому что она меняет порядок отрисовки прозрачных поверхностей. В наших тестах с Axiom 6.1.5 и Iris 1.11.7 полосы исчезли, но полупрозрачная модель блока при замене могла оставаться невидимой.
+По умолчанию опция выключена, поскольку она меняет порядок отрисовки прозрачных поверхностей. В связке Axiom 6.1.5 и Iris 1.11.7 полупрозрачная модель блока при замене может быть невидима.
 
 ### Свет и тени
 
@@ -89,7 +89,7 @@ Freshly Visuals добавляет в Minecraft пиксельные тени, �
 ### Установка
 
 1. Установите [Iris](https://modrinth.com/mod/iris) и его зависимости для Minecraft Java 26.3. Видеодрайвер должен поддерживать вычислительные шейдеры и SSBO.
-2. В настройках графики откройте меню шейдеров и папку пакетов. Скопируйте в неё `Freshly-Visuals-26.3-*.zip` без распаковки.
+2. В настройках графики откройте меню шейдеров и папку пакетов. Скопируйте в неё `Freshly-Visuals-26.3-1.0.0-beta.2.zip` без распаковки.
 3. Выберите пакет и примените изменения. Настройки доступны на русском и английском языках. Дополнительный ресурспак не требуется.
 
 ## Credits / Авторы
@@ -100,7 +100,7 @@ AI assisted with parts of the code and page text. ИИ использовалс�
 
 ## Downloads and source
 
-Choose the `Freshly-Visuals-26.3-*.zip` release asset. GitHub’s automatic source archives have an extra folder around `shaders/`.
+Choose the `Freshly-Visuals-26.3-1.0.0-beta.2.zip` release asset. GitHub’s automatic source archives have an extra folder around `shaders/`.
 
 В разделе Releases скачайте файл с названием Freshly-Visuals. В автоматически созданных архивах Source code папка `shaders/` вложена ещё на один уровень.
 

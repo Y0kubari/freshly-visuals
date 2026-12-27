@@ -32,8 +32,9 @@ const int colortex3Format = RGBA16F;
 const bool colortex2Clear = false;
 const bool colortex1Clear = true;
 const vec4 colortex1ClearColor = vec4(0.0, 0.0, 0.0, 0.0);
-uniform sampler2D colortex0,colortex1,colortex3,depthtex0,depthtex1;
+uniform sampler2D colortex0,colortex1;
 uniform mat4 gbufferProjectionInverse,gbufferProjection,gbufferModelView;
+#include "/lib/scene_depth.glsl"
 in vec2 texcoord;
 #include "/lib/water_glints.glsl"
 #define VV_CAVE_AIR
@@ -87,7 +88,8 @@ void main(){
  vec3 c=textureLod(colortex0,uv,0.).rgb;
  vec4 reflection=vec4(0.);
  vec4 mask=texture(colortex1,uv);
- vec3 vp=position(uv,texture(depthtex0,uv).r);
+ float zScene=sceneDepth(uv);
+ vec3 vp=position(uv,zScene);
  vec3 p=world(vp),d=normalize(p);
  if(mask.r>.5){
   // Particle depth can be nearer than the surface. Keep refraction and
@@ -183,7 +185,7 @@ void main(){
   reflection*=vec4(transmission,transmission.g);
   if(isEyeInWater==1)reflection*=.48;
   c=c*transmission+fog;
- }else if(isEyeInWater==1 && texture(depthtex0,uv).r>=1.){
+ }else if(isEyeInWater==1 && zScene>=1.){
   // Open pixels beyond the last water mesh must match distant submerged terrain.
   c=submergedFog();
  }else if(mask.g>.6){
@@ -195,7 +197,7 @@ void main(){
  #ifdef DYNAMIC_SHADOWS
  float mu=max(0.,dot(d,sun()));
  float facing=pow(mu,5.);
- if(SHAFTS>0. && sun().y>.02 && length(p)>1. && isEyeInWater<2 && texture(depthtex0,uv).r<1.){
+ if(SHAFTS>0. && sun().y>.02 && length(p)>1. && isEyeInWater<2 && zScene<1.){
   float air=airLight(p)*SHAFTS*(1.-rainStrength)*smoothstep(.02,.155,sun().y);
   if(isEyeInWater==1)c+=air*vec3(.025,.205,.157)*(.55+facing);
   else{
@@ -205,7 +207,7 @@ void main(){
   }
  }
  #endif
- if(CAVE_DUST>0. && vvCaveFactor()>.001 && mask.r<.5 && texture(depthtex0,uv).r<1.){
+ if(CAVE_DUST>0. && vvCaveFactor()>.001 && mask.r<.5 && zScene<1.){
   float motes=vvDust(d,length(p));
   c+=vec3(.48,.45,.41)*motes*CAVE_DUST*vvCaveFactor();
  }

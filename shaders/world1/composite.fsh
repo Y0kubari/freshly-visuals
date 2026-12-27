@@ -1,13 +1,15 @@
 #version 330 compatibility
 /* DRAWBUFFERS:0 */
-uniform sampler2D colortex0,depthtex0;
+uniform sampler2D colortex0;
 uniform mat4 gbufferProjectionInverse,gbufferModelViewInverse;
 uniform float frameTimeCounter,far;
 uniform int isEyeInWater;
 #include "/lib/end.glsl"
+uniform mat4 gbufferProjection;
+#include "/lib/scene_depth.glsl"
 in vec2 texcoord;
 void main(){
- float z=texture(depthtex0,texcoord).r;
+ float z=sceneDepth(texcoord);
  vec4 vp=gbufferProjectionInverse*vec4(vec3(texcoord,z)*2.-1.,1.);
  vec3 p=mat3(gbufferModelViewInverse)*vp.xyz/max(vp.w,.000001);
  vec3 ray=normalize(p);

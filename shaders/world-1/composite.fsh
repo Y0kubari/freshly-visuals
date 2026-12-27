@@ -1,7 +1,7 @@
 #version 330 compatibility
 /* RENDERTARGETS: 0 */
 #include "/lib/nether.glsl"
-uniform sampler2D colortex0,colortex1,depthtex0;
+uniform sampler2D colortex0,colortex1;
 const bool colortex1Clear = true;
 const vec4 colortex1ClearColor = vec4(0.0, 0.0, 0.0, 0.0);
 const bool colortex1MipmapEnabled = true;
@@ -19,6 +19,8 @@ uniform mat4 gbufferProjectionInverse,gbufferModelViewInverse;
 uniform vec3 cameraPosition;
 uniform float far;
 uniform int isEyeInWater;
+uniform mat4 gbufferProjection;
+#include "/lib/scene_depth.glsl"
 in vec2 texcoord;
 #define NETHER_FOG 0.7 // [0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0]
 #define NETHER_MIST 0.8 // [0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0]
@@ -51,7 +53,7 @@ vec3 atmosphere(vec3 c,vec3 p,float z){
  return c;
 }
 void main(){
- float z=texture(depthtex0,texcoord).r;
+ float z=sceneDepth(texcoord);
  vec4 v=gbufferProjectionInverse*vec4(vec3(texcoord,z)*2.-1.,1.);
  vec3 p=mat3(gbufferModelViewInverse)*(v.xyz/v.w);
  vec3 c=texture(colortex0,texcoord).rgb;

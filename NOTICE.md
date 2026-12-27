@@ -1,4 +1,4 @@
-# Freshly Visuals 1.0.0-beta.1
+# Freshly Visuals 1.0.0-beta.2
 
 Maintained by Y0kubari. Shader code and build scripts are licensed under GPL-3.0-only. See LICENSE. Distributed without warranty.
 

@@ -103,3 +103,6 @@ option.CAVE_DARKNESS=Темнота вдали
 option.CAVE_DARKNESS.comment=Затемняет дальние стены начиная с шести блоков.
 option.CAVE_DUST=Пыль в воздухе
 option.CAVE_DUST.comment=Яркость дрейфующих пылинок. При 0 эффект отключён.
+
+option.AXIOM_COMPAT=Совместимость с Axiom
+option.AXIOM_COMPAT.comment=Убирает полосы в облаках и стекле в режиме замены. Модель замены может быть невидима. Включайте только с Axiom.

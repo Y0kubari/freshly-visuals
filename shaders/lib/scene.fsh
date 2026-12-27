@@ -6,10 +6,14 @@
 #else
 #include "/lib/drop_buffer.glsl"
 #endif
+#include "/lib/axiom.glsl"
+#if defined(TRANSLUCENT_HAND) && !defined(AXIOM_COMPAT)
+#undef TRANSLUCENT_HAND
+#endif
 #if defined(PARTICLE) && !defined(NETHER_PASS)
 // A translucent fog quad must not clear the water mask under it.
 /* DRAWBUFFERS:0 */
-#elif defined(WATER)
+#elif defined(WATER) || defined(TRANSLUCENT_HAND)
 /* DRAWBUFFERS:013 */
 #else
 /* DRAWBUFFERS:01 */
@@ -26,6 +30,10 @@
 #include "/lib/nether.glsl"
 #endif
 uniform sampler2D gtexture;
+#if defined(AXIOM_COMPAT) && (defined(WATER) || defined(TRANSLUCENT_HAND) || (defined(CLOUD) && defined(OVERWORLD)))
+uniform sampler2D depthtex1;
+#define VV_PREVIEW_DEPTH
+#endif
 uniform int renderStage;
 #ifndef VV_UNLIT
 #include "/lib/warp.glsl"
@@ -123,6 +131,19 @@ float visibility(vec3 p,vec3 n){
 void main(){
  vec3 p=world(viewPos),d=normalize(p);
  vec4 albedo=tint;
+ #ifdef VV_PREVIEW_DEPTH
+ // Test against opaque geometry before Axiom writes to the shared depth buffer.
+ // The invalid mesh can reach depth zero. Use the existing translucent
+ // draw order and keep the real distance in colortex3 for fog and water.
+ ivec2 pixel=ivec2(gl_FragCoord.xy);
+ if(texelFetch(depthtex1,pixel,0).r<gl_FragCoord.z)discard;
+ #ifdef CLOUD
+ // Keep clouds behind glass and preserve the order of cloud layers.
+ gl_FragDepth=.000001+length(p)*.0000001;
+ #else
+ gl_FragDepth=0.;
+ #endif
+ #endif
  #ifndef BASIC
  vec4 sprite=texture(gtexture,uv);
  #ifdef TERRAIN
@@ -219,7 +240,7 @@ void main(){
  gl_FragData[1]=mask;return;
  #endif
  #ifndef VV_UNLIT
- #ifdef WATER
+ #if defined(WATER) || defined(TRANSLUCENT_HAND)
  gl_FragData[2]=vec4(tint.rgb,-viewPos.z);
  #endif
  #if defined(TERRAIN) || defined(WATER)

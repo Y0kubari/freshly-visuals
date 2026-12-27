@@ -159,3 +159,6 @@ option.CAVE_DARKNESS=Distance darkness
 option.CAVE_DARKNESS.comment=Darkens distant walls starting six blocks away.
 option.CAVE_DUST=Airborne dust
 option.CAVE_DUST.comment=Brightness of drifting dust. Set to 0 to disable.
+
+option.AXIOM_COMPAT=Axiom compatibility
+option.AXIOM_COMPAT.comment=Prevents streaks in clouds and glass in Replace mode. The replacement model may remain invisible. Enable only with Axiom.
